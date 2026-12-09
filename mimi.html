@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mimi</title>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+:root{--bg:#04080f;--c:#35e6ff;--a:#ffb84d;--t:#e4f4fa;--m:#7b98a8;--gl:rgba(255,255,255,.055);--bd:rgba(53,230,255,.2)}
+*{box-sizing:border-box;margin:0}
+body{font:15px/1.45 system-ui,sans-serif;background:radial-gradient(ellipse at 15% 0,#0a2038,var(--bg) 65%) fixed;color:var(--t);min-height:100vh;display:flex}
+nav{position:fixed;inset:0 auto 0 0;width:84px;display:flex;flex-direction:column;gap:6px;padding:14px 8px;background:rgba(6,14,24,.7);border-right:1px solid var(--bd);backdrop-filter:blur(8px);z-index:5}
+nav b{text-align:center;color:var(--c);letter-spacing:.12em;font-size:15px;margin-bottom:10px}
+nav button{background:none;border:1px solid transparent;color:var(--m);padding:10px 2px;border-radius:10px;font:inherit;font-size:12px;cursor:pointer}
+nav button.on{color:var(--c);border-color:var(--bd);background:var(--gl)}
+main{margin-left:84px;flex:1;padding:22px;max-width:900px;width:100%}
+section{display:none}section.on{display:block}
+h2{font-weight:500;font-size:20px;margin-bottom:14px;letter-spacing:.04em}
+.card{background:var(--gl);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px;backdrop-filter:blur(6px)}
+input,select,textarea{width:100%;background:rgba(0,0,0,.35);border:1px solid var(--bd);border-radius:10px;color:var(--t);padding:10px;font:inherit}
+textarea{min-height:200px;font:12px monospace}
+button.b{background:rgba(53,230,255,.12);border:1px solid var(--c);color:var(--c);border-radius:10px;padding:9px 14px;font:inherit;cursor:pointer}
+button.b:focus-visible,nav button:focus-visible,input:focus-visible{outline:2px solid var(--a)}
+button.w{border-color:var(--a);color:var(--a);background:rgba(255,184,77,.1)}
+.row{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}.row>input{flex:1;min-width:140px}
+.item{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.item small{color:var(--m)}.item .x{display:flex;gap:6px;flex-shrink:0}.done span{text-decoration:line-through;opacity:.5}
+.hi{color:#ff6b6b}.md{color:var(--a)}.lo{color:var(--m)}
+.hud{position:relative;width:200px;height:200px;margin:10px auto 18px;display:grid;place-items:center}
+.hud i{position:absolute;border-radius:50%;border:1px dashed var(--c);inset:0;animation:sp 24s linear infinite}
+.hud i:nth-child(2){inset:22px;border-style:solid;border-color:rgba(53,230,255,.35) transparent;animation-duration:9s;animation-direction:reverse}
+.hud i:nth-child(3){inset:48px;border:2px solid var(--a);border-right-color:transparent;animation-duration:5s}
+.hud em{font-style:normal;color:var(--c);letter-spacing:.2em;font-size:13px;text-align:center}
+.live .hud i:nth-child(3){box-shadow:0 0 22px var(--c);border-color:var(--c) transparent var(--c) transparent}
+@keyframes sp{to{transform:rotate(360deg)}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}.stats b{display:block;font-size:26px;color:var(--c)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#555;margin-right:6px}.live .dot{background:#3dff8b;box-shadow:0 0 8px #3dff8b}
+#log{max-height:260px;overflow:auto;font-size:14px}#log p{margin:5px 0}#log .me{color:var(--a)}
+@media(max-width:640px){nav{inset:auto 0 0 0;width:auto;flex-direction:row;padding:6px;border-right:0;border-top:1px solid var(--bd)}nav b{display:none}nav button{flex:1}main{margin:0;padding:14px 14px 84px}}
+@media(prefers-reduced-motion:reduce){.hud i{animation:none}}
+</style></head><body>
+<nav id="nav"><b>MIMI</b><button data-s="home" class="on">Home</button><button data-s="memory">Memory</button><button data-s="tasks">Tasks</button><button data-s="voice">Voice</button><button data-s="settings">Settings</button></nav>
+<main>
+<section id="home" class="on">
+ <div class="hud"><i></i><i></i><i></i><em id="hs">OFFLINE</em></div>
+ <div class="card stats"><div><b id="nN">0</b>notes</div><div><b id="nT">0</b>open tasks</div><div><b id="nC">0</b>commands</div></div>
+ <div class="card"><span class="dot"></span><span id="st">Say "Mimi" after you tap Start listening in Voice.</span><br><small id="drv" style="color:var(--m)">Drive: not connected. Saving on this device only.</small></div>
+</section>
+<section id="memory">
+ <h2>Notes</h2>
+ <div class="row"><input id="ni" placeholder="Write a note"><button class="b" id="na">Save note</button></div>
+ <div class="row"><input id="ns" placeholder="Search notes"></div>
+ <div class="card" id="nl"></div>
+ <h2>Memory file</h2>
+ <div class="card"><textarea id="raw" spellcheck="false"></textarea>
+ <div class="row" style="margin:10px 0 0"><button class="b" id="rs">Save edits</button><button class="b" id="rl">Load from Drive</button><button class="b w" id="rc">Delete everything</button></div></div>
+</section>
+<section id="tasks">
+ <h2>Tasks</h2>
+ <div class="row"><input id="ti" placeholder="New task"><select id="tp" style="width:110px"><option value="high">High</option><option value="medium" selected>Medium</option><option value="low">Low</option></select><button class="b" id="ta">Add task</button></div>
+ <div class="card" id="tl"></div>
+</section>
+<section id="voice">
+ <h2>Voice console</h2>
+ <div class="card"><div class="row">
+  <button class="b" id="listen">Start listening</button><button class="b" id="ptt">Hold to talk</button><button class="b w" id="mute">Mute replies</button></div>
+  <div class="row"><input id="cmd" placeholder='Type a command, e.g. add note blockchain idea'><button class="b" id="send">Send</button></div>
+  <div id="log"></div></div>
+ <div class="card"><b>Try</b><br><small style="color:var(--m)">add note blockchain idea · show notes · search notes idea · delete note 1 · add high priority task call Savour · complete task 1 · show tasks · open whatsapp · turn on light · screenshot · what time is it</small></div>
+ <h2>History</h2><div class="card" id="hl"></div>
+</section>
+<section id="settings">
+ <h2>Settings</h2>
+ <div class="card"><label>Google OAuth Client ID</label><input id="cid" placeholder="xxxx.apps.googleusercontent.com"><div class="row" style="margin-top:10px"><button class="b" id="cs">Save ID</button><button class="b" id="gs">Sign in with Google</button></div></div>
+ <div class="card"><label>Wake word</label><input id="ww"><label style="display:block;margin-top:10px">Voice speed</label><input id="vr" type="range" min=".7" max="1.4" step=".1"></div>
+</section>
+</main>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let D;try{D=JSON.parse(localStorage.mimi)}catch{}
+D=Object.assign({notes:[],tasks:[],research:[],settings:{wake:'mimi',rate:1},conversations:[]},D||{});
+let tok=null,fid=localStorage.mimiFid||null,tc=null,muted=false,listening=false,awaiting=false,ptt=false,rec,timer,ts;
+const SC='https://www.googleapis.com/auth/drive.file',FN='mimi-data.json';
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+
+/* ---------- Drive ---------- */
+const api=(u,o={})=>fetch(u,{...o,headers:{Authorization:'Bearer '+tok,...(o.headers||{})}}).then(r=>{if(!r.ok)throw Error(r.status);return r});
+const drv=t=>$('#drv').textContent='Drive: '+t;
+async function findFile(){const r=await(await api('https://www.googleapis.com/drive/v3/files?fields=files(id)&q='+encodeURIComponent(`name='${FN}' and trashed=false`))).json();return r.files[0]&&r.files[0].id}
+async function push(){
+ if(!tok)return;const body=JSON.stringify(D);
+ try{
+  if(!fid)fid=await findFile();
+  if(fid)await api('https://www.googleapis.com/upload/drive/v3/files/'+fid+'?uploadType=media',{method:'PATCH',headers:{'Content-Type':'application/json'},body});
+  else{const b='mimi',mp=`--${b}\r\nContent-Type: application/json\r\n\r\n${JSON.stringify({name:FN,mimeType:'application/json'})}\r\n--${b}\r\nContent-Type: application/json\r\n\r\n${body}\r\n--${b}--`;
+   fid=(await(await api('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+b},body:mp})).json()).id}
+  localStorage.mimiFid=fid;localStorage.mimiDirty='';drv('saved '+new Date().toLocaleTimeString());
+ }catch(e){localStorage.mimiDirty='1';drv('save failed ('+e.message+'). Will retry; sign in again if it expired.')}
+}
+async function pull(){
+ if(!tok)return say('Sign in to Google first.');
+ try{fid=fid||await findFile();if(!fid){await push();return say('Created your memory file on Drive.')}
+  const r=await(await api('https://www.googleapis.com/drive/v3/files/'+fid+'?alt=media')).json();
+  D=Object.assign(D,r);localStorage.mimi=JSON.stringify(D);render();drv('loaded');say('Memory loaded from Drive.')
+ }catch(e){drv('load failed ('+e.message+')')}
+}
+function signIn(){
+ const id=localStorage.mimiCid;if(!id)return say('Paste your Google Client ID in Settings first.');
+ if(!window.google)return say('Google sign-in needs internet. Try again when you are online.');
+ tc=tc||google.accounts.oauth2.initTokenClient({client_id:id,scope:SC,callback:r=>{if(r.access_token){tok=r.access_token;drv('connected');pull()}}});
+ tc.requestAccessToken();
+}
+function save(){localStorage.mimi=JSON.stringify(D);localStorage.mimiDirty='1';render();clearTimeout(timer);timer=setTimeout(push,1200)}
+
+/* ---------- Voice out ---------- */
+function say(t,me){
+ const p=document.createElement('p');p.className=me?'me':'';p.textContent=(me?'You: ':'Mimi: ')+t;$('#log').append(p);$('#log').scrollTop=1e5;
+ if(!me){D.conversations.push({t:Date.now(),text:t});if(D.conversations.length>200)D.conversations.shift();localStorage.mimi=JSON.stringify(D);
+  if(!muted&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(t);u.rate=+D.settings.rate||1;speechSynthesis.cancel();speechSynthesis.speak(u)}}
+}
+
+/* ---------- Commands ---------- */
+const APPS={whatsapp:'com.whatsapp',youtube:'com.google.android.youtube',chrome:'com.android.chrome',facebook:'com.facebook.katana',instagram:'com.instagram.android',telegram:'org.telegram.messenger',spotify:'com.spotify.music',gmail:'com.google.android.gm',maps:'com.google.android.apps.maps',duolingo:'com.duolingo',tiktok:'com.zhiliaoapp.musically'};
+const prio=t=>{const m=t.match(/\b(high|medium|low) priority\b/i);return m?[m[1].toLowerCase(),t.replace(m[0],'').replace(/\s+/g,' ').trim()]:['medium',t]};
+function run(raw){
+ const t=raw.replace(/^[\s,.]+|[\s.]+$/g,'');if(!t)return;
+ say(t,1);D.settings.hist=D.settings.hist||[];D.settings.hist.unshift({t:Date.now(),c:t});D.settings.hist=D.settings.hist.slice(0,50);
+ let m;
+ if(m=t.match(/^(?:save|add|create|take)\s+(?:a\s+)?note[:,]?\s*(?:that|about)?\s*(.+)/i)){D.notes.unshift({id:uid(),text:m[1],ts:Date.now()});save();return say('I have saved your note.')}
+ if(/^(?:show|list|read)\s+(?:my\s+|all\s+)?notes?/i.test(t)){save();show('memory');return say(D.notes.length?'You have '+D.notes.length+' notes. Latest: '+D.notes[0].text:'You have no notes yet.')}
+ if(m=t.match(/^(?:search|find)\s+notes?(?:\s+for)?\s+(.+)/i)){const r=D.notes.filter(n=>n.text.toLowerCase().includes(m[1].toLowerCase()));$('#ns').value=m[1];render();show('memory');return say(r.length?r.length+' matching: '+r.map(n=>n.text).join('. '):'No notes match '+m[1])}
+ if(m=t.match(/^delete\s+note\s+(\d+)/i)){const n=D.notes[m[1]-1];if(!n)return say('There is no note '+m[1]);D.notes.splice(m[1]-1,1);save();return say('Note deleted.')}
+ if(m=t.match(/^(?:add|create|new)\s+(?:a\s+)?(?:(high|medium|low)\s+priority\s+)?task[:,]?\s*(.+)/i)){const [p,x]=prio(m[2]);D.tasks.push({id:uid(),text:x,pri:m[1]?m[1].toLowerCase():p,done:false});save();return say('Task added with '+(m[1]||p)+' priority.')}
+ if(m=t.match(/^(?:complete|finish|done)\s+task\s+(\d+)/i)){const k=D.tasks[m[1]-1];if(!k)return say('There is no task '+m[1]);k.done=true;save();return say('Task completed.')}
+ if(m=t.match(/^delete\s+task\s+(\d+)/i)){if(!D.tasks[m[1]-1])return say('There is no task '+m[1]);D.tasks.splice(m[1]-1,1);save();return say('Task deleted.')}
+ if(/^(?:show|list|read)\s+(?:my\s+)?tasks?/i.test(t)){show('tasks');const o=D.tasks.filter(k=>!k.done);return say(o.length?o.length+' open: '+o.map((k,i)=>k.text+', '+k.pri).join('. '):'No open tasks.')}
+ if(/screen\s?shot/i.test(t))return shot();
+ if(m=t.match(/turn\s+(on|off)\s+(?:the\s+)?(?:light|flashlight|torch)/i))return torch(m[1].toLowerCase()=='on');
+ if(m=t.match(/^open\s+(.+)/i)){const k=Object.keys(APPS).find(a=>m[1].toLowerCase().includes(a));if(!k)return say('I do not know that app yet. I know: '+Object.keys(APPS).join(', ')+'.');say('Opening '+k+'.');return void(location.href='intent://#Intent;package='+APPS[k]+';end')}
+ if(/\btime\b/i.test(t))return say('It is '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}));
+ if(/\bhelp\b/i.test(t))return say('I can save notes, manage tasks, open apps, turn on the light, and take screenshots.');
+ save();say('Sorry, I did not get that. Say help for what I can do.');
+}
+async function shot(){
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia)return say('This browser cannot capture the screen. On your Infinix, press Power and Volume Down together.');
+ try{const s=await navigator.mediaDevices.getDisplayMedia({video:true}),v=document.createElement('video');v.srcObject=s;await v.play();
+  const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);s.getTracks().forEach(x=>x.stop());
+  const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='mimi-'+Date.now()+'.png';a.click();say('Screenshot saved.')}
+ catch{say('Screenshot cancelled or not allowed.')}
+}
+async function torch(on){
+ if(!on){if(ts)ts.getTracks().forEach(x=>x.stop());ts=null;return say('Light off.')}
+ try{ts=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});await ts.getVideoTracks()[0].applyConstraints({advanced:[{torch:true}]});say('Light on.')}
+ catch{say('This browser cannot switch the torch. Smart bulbs need their own API, which comes in a later phase.')}
+}
+
+/* ---------- Listening ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function setLive(on){document.body.classList.toggle('live',on);$('#hs').textContent=on?'LISTENING':'STANDBY';$('#st').textContent=on?'Listening for "'+D.settings.wake+'".':'Mic is off.'}
+function heard(x){
+ const l=x.toLowerCase(),w=(D.settings.wake||'mimi').toLowerCase();
+ if(ptt||awaiting){awaiting=false;return run(x)}
+ const i=l.search(new RegExp('\\b'+w+'\\b'));if(i<0)return;
+ const rest=x.slice(i+w.length);if(rest.replace(/[\s,.]/g,''))run(rest);else{awaiting=true;say('Yes?')}
+}
+function startRec(){
+ if(!SR)return say('Voice needs Chrome or another browser with speech recognition. You can still type commands.');
+ rec=new SR();rec.continuous=true;rec.lang='en-US';
+ rec.onresult=e=>heard(e.results[e.results.length-1][0].transcript.trim());
+ rec.onend=()=>{if(listening)setTimeout(()=>{try{rec.start()}catch{}},400);else setLive(false)};
+ rec.onerror=e=>{if(e.error=='not-allowed'){listening=false;say('Microphone blocked. Allow it in site settings.')}else if(e.error=='network')say('Speech recognition needs internet. Type commands while offline.')};
+ try{rec.start();listening=true;setLive(true);$('#listen').textContent='Stop listening'}catch{}
+}
+$('#listen').onclick=()=>{if(listening){listening=false;rec&&rec.stop();$('#listen').textContent='Start listening'}else startRec()};
+const pd=()=>{if(!SR)return startRec();ptt=true;if(!listening)startRec();$('#hs').textContent='SPEAKING...'},pu=()=>{setTimeout(()=>ptt=false,1500)};
+$('#ptt').onpointerdown=pd;$('#ptt').onpointerup=pu;$('#ptt').onpointerleave=pu;
+$('#mute').onclick=e=>{muted=!muted;if(muted)speechSynthesis.cancel();e.target.textContent=muted?'Unmute replies':'Mute replies'};
+$('#send').onclick=()=>{run($('#cmd').value);$('#cmd').value=''};$('#cmd').onkeydown=e=>e.key=='Enter'&&$('#send').click();
+
+/* ---------- UI ---------- */
+function show(s){document.querySelectorAll('section').forEach(x=>x.classList.toggle('on',x.id==s));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.s==s))}
+$('#nav').onclick=e=>e.target.dataset.s&&show(e.target.dataset.s);
+const when=t=>new Date(t).toLocaleString([],{dateStyle:'short',timeStyle:'short'});
+function render(){
+ const q=$('#ns').value.toLowerCase(),ns=D.notes.filter(n=>n.text.toLowerCase().includes(q));
+ $('#nl').innerHTML=ns.map(n=>`<div class="item"><div>${esc(n.text)}<br><small>${when(n.ts)}</small></div><div class="x"><button class="b" data-e="${n.id}">Edit</button><button class="b w" data-d="${n.id}">Delete</button></div></div>`).join('')||'<small>No notes yet. Write one above or say "Mimi, add note ...".</small>';
+ $('#tl').innerHTML=D.tasks.map(k=>`<div class="item ${k.done?'done':''}"><div><span>${esc(k.text)}</span> <small class="${k.pri=='high'?'hi':k.pri=='low'?'lo':'md'}">${k.pri}</small></div><div class="x"><button class="b" data-c="${k.id}">${k.done?'Undo':'Done'}</button><button class="b w" data-x="${k.id}">Delete</button></div></div>`).join('')||'<small>No tasks yet.</small>';
+ const h=D.settings.hist||[];$('#hl').innerHTML=h.map(x=>`<div class="item"><span>${esc(x.c)}</span><small>${when(x.t)}</small></div>`).join('')||'<small>Commands you give will show here.</small>';
+ $('#nN').textContent=D.notes.length;$('#nT').textContent=D.tasks.filter(k=>!k.done).length;$('#nC').textContent=h.length;
+ const {hist,...s}=D.settings;if(document.activeElement!==$('#raw'))$('#raw').value=JSON.stringify(D,null,1);
+}
+document.addEventListener('click',e=>{const d=e.target.dataset;
+ if(d.d){D.notes=D.notes.filter(n=>n.id!=d.d);save()}
+ if(d.e){const n=D.notes.find(n=>n.id==d.e),v=prompt('Edit note',n.text);if(v){n.text=v;save()}}
+ if(d.c){const k=D.tasks.find(k=>k.id==d.c);k.done=!k.done;save()}
+ if(d.x){D.tasks=D.tasks.filter(k=>k.id!=d.x);save()}});
+$('#na').onclick=()=>{if($('#ni').value.trim()){D.notes.unshift({id:uid(),text:$('#ni').value.trim(),ts:Date.now()});$('#ni').value='';save()}};
+$('#ta').onclick=()=>{const v=$('#ti').value.trim();if(v){D.tasks.push({id:uid(),text:v,pri:$('#tp').value,done:false});$('#ti').value='';save()}};
+$('#ns').oninput=render;
+$('#rs').onclick=()=>{try{D=Object.assign(D,JSON.parse($('#raw').value));save();say('Memory updated.')}catch{say('That JSON is not valid. Check commas and quotes.')}};
+$('#rl').onclick=pull;
+$('#rc').onclick=()=>{if(confirm('Delete all notes, tasks and history?')){D.notes=[];D.tasks=[];D.research=[];D.conversations=[];D.settings.hist=[];save()}};
+$('#cid').value=localStorage.mimiCid||'';$('#cs').onclick=()=>{localStorage.mimiCid=$('#cid').value.trim();tc=null;say('Client ID saved.')};
+$('#gs').onclick=signIn;
+$('#ww').value=D.settings.wake;$('#ww').onchange=e=>{D.settings.wake=e.target.value.trim().toLowerCase()||'mimi';save()};
+$('#vr').value=D.settings.rate||1;$('#vr').onchange=e=>{D.settings.rate=e.target.value;save()};
+addEventListener('online',()=>{if(tok&&localStorage.mimiDirty)push()});
+render();if(localStorage.mimiCid)drv('sign in to sync');
+</script></body></html>
