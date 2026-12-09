@@ -47,16 +47,54 @@ h1{text-align:center;font-size:42px;font-weight:600;background:linear-gradient(9
 body.h #fb{display:none}
 @media(max-width:640px){nav{inset:auto 0 0 0;width:auto;flex-direction:row;padding:6px;border-right:0;border-top:1px solid var(--bd)}nav b{display:none}nav button{flex:1}main{margin:0;padding:14px 14px 84px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style><style>
+body::before{content:"";position:fixed;inset:0;background:repeating-linear-gradient(0deg,rgba(180,150,255,.035) 0 1px,transparent 1px 3px),radial-gradient(ellipse at 50% 40%,transparent 40%,rgba(0,0,0,.6));pointer-events:none;z-index:1}
+nav{background:linear-gradient(180deg,rgba(25,10,60,.8),rgba(5,3,14,.9));box-shadow:0 0 30px rgba(120,80,255,.15)}
+nav button{letter-spacing:.08em;border-radius:3px}
+nav button.on{box-shadow:inset 3px 0 0 #a78bfa,0 0 18px rgba(139,92,255,.35)}
+.card{border:1px solid rgba(167,139,250,.14);border-radius:3px;position:relative;background:
+linear-gradient(#b99cff,#b99cff) 0 0/16px 2px,linear-gradient(#b99cff,#b99cff) 0 0/2px 16px,
+linear-gradient(#b99cff,#b99cff) 100% 0/16px 2px,linear-gradient(#b99cff,#b99cff) 100% 0/2px 16px,
+linear-gradient(#b99cff,#b99cff) 0 100%/16px 2px,linear-gradient(#b99cff,#b99cff) 0 100%/2px 16px,
+linear-gradient(#b99cff,#b99cff) 100% 100%/16px 2px,linear-gradient(#b99cff,#b99cff) 100% 100%/2px 16px,
+linear-gradient(160deg,rgba(45,20,100,.5),rgba(6,3,20,.6));background-repeat:no-repeat;box-shadow:0 0 24px rgba(100,60,230,.12)}
+button.b{border-radius:3px;letter-spacing:.05em;box-shadow:0 0 14px rgba(139,92,255,.35),inset 0 0 12px rgba(139,92,255,.2)}
+input,select,textarea{border-radius:3px;background:rgba(5,3,18,.7)}
+h2{letter-spacing:.14em;font-weight:300}
+h1{letter-spacing:.38em;font-weight:200;font-size:34px;margin-top:4px;text-shadow:0 0 22px rgba(139,92,255,.8)}
+#clk b{font-weight:200;letter-spacing:.12em}
+.stage{position:relative;max-width:640px;margin:8px auto 0;aspect-ratio:480/260}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;filter:drop-shadow(0 0 14px rgba(140,90,255,.6))}
+.ring{position:absolute;left:21.5%;top:50%;width:57%;aspect-ratio:1;transform:translateY(-50%);transition:opacity .9s,scale .9s;pointer-events:none}
+.ring g{transform-box:fill-box;transform-origin:center;animation:sp 50s linear infinite}.ring g+g{animation-duration:26s;animation-direction:reverse}.ring g+g+g{animation-duration:90s}
+.talk .ring{opacity:0;scale:1.4}
+.stage::after{content:"";position:absolute;left:50%;top:50%;width:24%;aspect-ratio:1;border-radius:50%;border:2px solid #c4b5fd;opacity:0;pointer-events:none}
+.wake .stage::after{animation:ex2 1.3s ease-out}
+@keyframes ex2{from{transform:translate(-50%,-50%) scale(.8);opacity:1}to{transform:translate(-50%,-50%) scale(3.2);opacity:0}}
+@media(max-width:640px){nav button.on{box-shadow:inset 0 -3px 0 #a78bfa,0 0 18px rgba(139,92,255,.35)}}
+</style><style>
+body.h{background:linear-gradient(180deg,transparent 55%,rgba(24,70,190,.5)),radial-gradient(ellipse at 50% 10%,#1b1470,transparent 55%),var(--bg) fixed}
+#home.on{display:flex;flex-direction:column;align-items:center;text-align:center;min-height:calc(100vh - 44px)}
+.stage{width:100%;max-width:560px}.ring{left:25%;width:50%}
+#hi{color:var(--m);font-size:14px;margin-top:4px}
+#hd{letter-spacing:0;font-size:30px;font-weight:500;line-height:1.2;max-width:460px;margin:6px 0 12px;min-height:2.4em;background:none;-webkit-text-fill-color:#fff;color:#fff;text-shadow:none}
+#hs{font-size:11px;margin-bottom:8px}.mini{color:var(--m);font-size:12px;margin:2px 0;max-width:460px}
+.ask{margin-top:auto;position:sticky;bottom:20px;width:100%;max-width:560px;display:flex;align-items:center;gap:8px;padding:6px 8px 6px 20px;border-radius:30px;border:1px solid rgba(160,190,255,.35);background:linear-gradient(180deg,rgba(150,190,255,.14),rgba(60,110,240,.35));backdrop-filter:blur(10px);box-shadow:0 0 30px rgba(50,100,255,.3);z-index:3}
+.ask input{border:0;background:transparent;padding:12px 0;font-size:16px}
+#mic{border:0;background:rgba(255,255,255,.1);color:#cfe0ff;width:44px;height:44px;border-radius:50%;cursor:pointer;flex-shrink:0;display:grid;place-items:center}
+.live #mic{background:rgba(139,92,255,.55);box-shadow:0 0 16px #8b5cff;color:#fff}
+@media(max-width:640px){.ask{bottom:66px}}
 </style></head><body class="h">
 <nav id="nav"><b>MIMI</b><button data-s="home" class="on">Home</button><button data-s="memory">Memory</button><button data-s="tasks">Tasks</button><button data-s="voice">Voice</button><button data-s="settings">Settings</button></nav>
 <main>
 <section id="home" class="on">
- <div id="clk"><b id="tm"></b><small id="dt"></small></div>
- <div class="orbw"><button id="orb" aria-label="Tap to talk to Mimi"><i></i><i></i><i></i>M</button></div>
- <div class="wave"><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u></div>
- <h1>Mimi</h1><p class="tag">Always here for you</p><em id="hs">STANDBY</em>
- <div class="card stats"><div><b id="nN">0</b>notes</div><div><b id="nT">0</b>open tasks</div><div><b id="nC">0</b>commands</div></div>
- <div class="card"><span class="dot"></span><span id="st">Tap the orb, then say "Mimi".</span><br><small id="drv" style="color:var(--m)">Drive: not connected. Saving on this device only.</small></div>
+ <span id="tm" hidden></span><span id="dt" hidden></span>
+ <div class="stage"><svg class="ring" viewBox="0 0 200 200" fill="none"><g><circle cx="100" cy="100" r="97" stroke="rgba(196,181,253,.5)" stroke-width=".7" stroke-dasharray="1 4"/></g><g><circle cx="100" cy="100" r="88" stroke="rgba(80,110,255,.6)" stroke-width="1.2" stroke-dasharray="34 10 3 10 12 10"/></g><g><circle cx="100" cy="100" r="78" stroke="rgba(167,139,250,.35)" stroke-width=".8" stroke-dasharray="60 14 2 14"/><path d="M100 4v8M100 188v8M4 100h8M188 100h8" stroke="#c4b5fd" stroke-width="1.5"/></g></svg><canvas id="cv" width="480" height="260" aria-label="Mimi. Tap to listen."></canvas></div>
+ <p id="hi">Hello Emmanuel</p><h1 id="hd">How can I help you today?</h1>
+ <em id="hs">STANDBY</em>
+ <small class="mini"><span id="nN">0</span> notes, <span id="nT">0</span> tasks, <span id="nC">0</span> commands</small>
+ <small class="mini"><span class="dot"></span><span id="st">Tap the orb, then say "Mimi".</span> <span id="drv">Drive: not connected. Saving on this device only.</span></small>
+ <div class="ask"><input id="ci" placeholder="Ask anything..." enterkeyhint="send" autocomplete="off"><button id="mic" aria-label="Start or stop voice"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9v4M7 6v10M11 3v16M15 7v8M19 9v4"/></svg></button></div>
 </section>
 <section id="memory">
  <h2>Notes</h2>
@@ -125,10 +163,10 @@ function signIn(){
 function save(){localStorage.mimi=JSON.stringify(D);localStorage.mimiDirty='1';render();clearTimeout(timer);timer=setTimeout(push,1200)}
 
 /* ---------- Voice out ---------- */
-function say(t,me){
+function say(t,me){if(!me)window.qt=Date.now()+Math.min(7000,800+t.length*85);const hh=$('#hd'),hi=$('#hi');if(hh){if(me)hi.textContent='You: '+t;else hh.textContent=t;clearTimeout(window.hT);window.hT=setTimeout(()=>{hi.textContent='Hello Emmanuel';hh.textContent='How can I help you today?'},Math.max(4500,t.length*100))}
  const p=document.createElement('p');p.className=me?'me':'';p.textContent=(me?'You: ':'Mimi: ')+t;$('#log').append(p);$('#log').scrollTop=1e5;
  if(!me){D.conversations.push({t:Date.now(),text:t});if(D.conversations.length>200)D.conversations.shift();localStorage.mimi=JSON.stringify(D);
-  if(!muted&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(t),v=speechSynthesis.getVoices().find(x=>x.name==D.settings.voice);if(v){u.voice=v;u.lang=v.lang}u.rate=+D.settings.rate||1;u.pitch=+D.settings.pitch||1.1;u.onstart=()=>document.body.classList.add('talk');u.onend=()=>document.body.classList.remove('talk');speechSynthesis.cancel();speechSynthesis.speak(u)}}
+  if(!muted&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(t),v=speechSynthesis.getVoices().find(x=>x.name==D.settings.voice);if(v){u.voice=v;u.lang=v.lang}u.rate=+D.settings.rate||1;u.pitch=+D.settings.pitch||1.1;u.onstart=()=>document.body.classList.add('talk');u.onend=u.onerror=()=>document.body.classList.remove('talk');u.onboundary=()=>{kick=1};setTimeout(()=>document.body.classList.remove('talk'),Math.min(25000,2000+t.length*95));speechSynthesis.cancel();speechSynthesis.speak(u)}else{document.body.classList.add('talk');setTimeout(()=>document.body.classList.remove('talk'),Math.min(5000,500+t.length*55))}}
 }
 
 /* ---------- Commands ---------- */
@@ -169,11 +207,11 @@ async function torch(on){
 /* ---------- Listening ---------- */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 function setLive(on){document.body.classList.toggle('live',on);$('#hs').textContent=on?'LISTENING':'STANDBY';$('#st').textContent=on?'Listening for "'+D.settings.wake+'".':'Mic is off.'}
-function heard(x){
+function heard(x){if(Date.now()<(window.qt||0)||document.body.classList.contains('talk'))return;
  const l=x.toLowerCase(),w=(D.settings.wake||'mimi').toLowerCase();
  if(ptt||awaiting){awaiting=false;return run(x)}
  const i=l.search(new RegExp('\\b'+w+'\\b'));if(i<0)return;
- document.body.classList.add('wake');setTimeout(()=>document.body.classList.remove('wake'),1400);const rest=x.slice(i+w.length);if(rest.replace(/[\s,.]/g,''))run(rest);else{awaiting=true;say('Yes?')}
+ document.body.classList.add('wake');setTimeout(()=>document.body.classList.remove('wake'),1400);const rest=x.slice(i+w.length);if(rest.replace(/[\s,.]/g,''))run(rest);else{say('Hello boss. What do you want me to do?');awaiting=true;setTimeout(()=>awaiting=false,15000)}
 }
 function startRec(){
  if(!SR)return say('Voice needs Chrome or another browser with speech recognition. You can still type commands.');
@@ -226,10 +264,37 @@ vsel.onchange=()=>{D.settings.voice=vsel.value;save();say("Hi, I'm Mimi. Always 
 $('#vp').value=D.settings.pitch||1.1;$('#vp').onchange=e=>{D.settings.pitch=e.target.value;save()};
 $('#vt').onclick=()=>say("Hi, I'm Mimi. Always here for you.");
 function tick(){const d=new Date();$('#tm').textContent=d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});$('#dt').textContent=d.toLocaleDateString([],{weekday:'long',month:'short',day:'numeric'})}tick();setInterval(tick,30000);
-$('#orb').onclick=()=>$('#listen').click();
+
 const fb=$('#fb');let dr=0,ox,oy,mv=0;
 fb.onpointerdown=e=>{dr=1;mv=0;ox=e.clientX-fb.offsetLeft;oy=e.clientY-fb.offsetTop;fb.setPointerCapture(e.pointerId)};
 fb.onpointermove=e=>{if(!dr)return;mv=1;fb.style.left=(e.clientX-ox)+'px';fb.style.top=(e.clientY-oy)+'px';fb.style.right='auto';fb.style.bottom='auto'};
 fb.onpointerup=()=>{dr=0;if(!mv)$('#listen').click()};
+
+const cv=$('#cv'),c=cv.getContext('2d'),CW=480,CH=260,R=68,COL=['255,70,70','70,130,255','175,95,255','255,165,60','255,255,255','70,235,205'];
+let open=0,amp=0,kick=0,last=0;
+function rib(k,w,A,t){const n=Math.max(24,w/10|0),h=w/2,x0=CW/2,y0=CH/2;c.beginPath();
+ for(let i=0;i<=n;i++){const u=i/n*2-1,e=Math.pow(1-Math.abs(u),1.4);const y=y0+Math.sin(u*(2.2+k*.5)+t*(1.1+k*.37)+k*1.7)*A*e*(.6+.4*Math.sin(t*.7+k));i?c.lineTo(x0+u*h,y):c.moveTo(x0+u*h,y)}
+ for(let i=n;i>=0;i--){const u=i/n*2-1,e=Math.pow(1-Math.abs(u),1.4);c.lineTo(x0+u*h,y0+Math.sin(u*(2.6+k*.4)+t*(.9+k*.31)+k*2.3+2)*A*e*.9)}
+ c.closePath();c.fillStyle='rgba('+COL[k]+',.42)';c.fill()}
+function frame(ms){requestAnimationFrame(frame);
+ if(document.hidden||!$('#home').classList.contains('on')||ms-last<32)return;last=ms;
+ const t=ms/1000,b=document.body.classList,talk=b.contains('talk'),live=b.contains('live'),x=CW/2,y=CH/2;
+ open+=((talk?1:0)-open)*.07;
+ amp+=((talk?.35+.45*Math.abs(Math.sin(t*6.1)*Math.sin(t*2.3))+.4*kick:live?.3:.15)-amp)*.12;kick*=.9;
+ const ob=1-open;c.clearRect(0,0,CW,CH);c.globalCompositeOperation='source-over';
+ const gl=c.createRadialGradient(x,y,0,x,y,R*(2+open*2));gl.addColorStop(0,'rgba(110,70,255,'+(.25+.25*amp)+')');gl.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=gl;c.fillRect(0,0,CW,CH);
+ c.save();c.beginPath();c.arc(x,y,R+open*open*CW,0,7);c.clip();
+ if(ob>.02){c.fillStyle='rgba(8,6,28,'+.75*ob+')';c.fillRect(0,0,CW,CH)}
+ c.globalCompositeOperation='lighter';
+ const w=1.8*R+(CW*.96-1.8*R)*open,A=(R*.5*ob+CH*.34*open)*(.35+amp);
+ for(let k=0;k<6;k++)rib(k,w,A,t);
+ c.restore();c.globalCompositeOperation='source-over';
+ if(ob>.02){c.lineWidth=1.6;c.strokeStyle='rgba('+(live?'190,150,255':'255,255,255')+','+(.5+.3*Math.sin(t*3)*(live?1:.3))*ob+')';c.beginPath();c.arc(x,y,R,0,7);c.stroke();
+  c.strokeStyle='rgba(255,255,255,'+.5*ob+')';c.lineWidth=2.4;c.beginPath();c.arc(x,y,R-4,3.6,4.9);c.stroke();c.beginPath();c.arc(x,y,R-4,.5,1.4);c.stroke();
+  if(live&&!talk)for(let i=0;i<2;i++){const p=(t*.6+i*.5)%1;c.lineWidth=1.2;c.strokeStyle='rgba(160,120,255,'+(1-p)*.4*ob+')';c.beginPath();c.arc(x,y,R+p*R*1.3,0,7);c.stroke()}}
+}
+requestAnimationFrame(frame);cv.onclick=()=>$('#listen').click();
+$('#ci').onkeydown=e=>{if(e.key=='Enter'&&e.target.value.trim()){run(e.target.value);e.target.value=''}};
+$('#mic').onclick=()=>$('#listen').click();
 render();if(localStorage.mimiCid)drv('sign in to sync');
 </script></body></html>
