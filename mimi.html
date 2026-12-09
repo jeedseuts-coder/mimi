@@ -4,45 +4,59 @@
 <title>Mimi</title>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
-:root{--bg:#04080f;--c:#35e6ff;--a:#ffb84d;--t:#e4f4fa;--m:#7b98a8;--gl:rgba(255,255,255,.055);--bd:rgba(53,230,255,.2)}
+:root{--bg:#06030d;--c:#c4b5fd;--v:#8b5cff;--b:#3b5bff;--a:#ff7a9c;--t:#f1ecff;--m:#9a8fb8;--gl:rgba(139,92,255,.08);--bd:rgba(167,139,250,.25)}
 *{box-sizing:border-box;margin:0}
-body{font:15px/1.45 system-ui,sans-serif;background:radial-gradient(ellipse at 15% 0,#0a2038,var(--bg) 65%) fixed;color:var(--t);min-height:100vh;display:flex}
-nav{position:fixed;inset:0 auto 0 0;width:84px;display:flex;flex-direction:column;gap:6px;padding:14px 8px;background:rgba(6,14,24,.7);border-right:1px solid var(--bd);backdrop-filter:blur(8px);z-index:5}
-nav b{text-align:center;color:var(--c);letter-spacing:.12em;font-size:15px;margin-bottom:10px}
-nav button{background:none;border:1px solid transparent;color:var(--m);padding:10px 2px;border-radius:10px;font:inherit;font-size:12px;cursor:pointer}
-nav button.on{color:var(--c);border-color:var(--bd);background:var(--gl)}
+body{font:15px/1.45 system-ui,sans-serif;background:radial-gradient(ellipse at 85% 0,#2b1075,transparent 55%),radial-gradient(ellipse at 0 95%,#13175e,transparent 50%),var(--bg) fixed;color:var(--t);min-height:100vh;display:flex}
+nav{position:fixed;inset:0 auto 0 0;width:84px;display:flex;flex-direction:column;gap:6px;padding:14px 8px;background:rgba(10,5,24,.75);border-right:1px solid var(--bd);backdrop-filter:blur(8px);z-index:5}
+nav b{text-align:center;color:var(--c);letter-spacing:.1em;font-size:16px;margin-bottom:10px}
+nav button{background:none;border:1px solid transparent;color:var(--m);padding:10px 2px;border-radius:14px;font:inherit;font-size:12px;cursor:pointer}
+nav button.on{color:#fff;border-color:var(--bd);background:linear-gradient(135deg,rgba(139,92,255,.35),rgba(59,91,255,.25))}
 main{margin-left:84px;flex:1;padding:22px;max-width:900px;width:100%}
 section{display:none}section.on{display:block}
-h2{font-weight:500;font-size:20px;margin-bottom:14px;letter-spacing:.04em}
-.card{background:var(--gl);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px;backdrop-filter:blur(6px)}
-input,select,textarea{width:100%;background:rgba(0,0,0,.35);border:1px solid var(--bd);border-radius:10px;color:var(--t);padding:10px;font:inherit}
+h2{font-weight:500;font-size:20px;margin-bottom:14px}
+.card{background:var(--gl);border:1px solid var(--bd);border-radius:18px;padding:14px;margin-bottom:12px;backdrop-filter:blur(6px)}
+input,select,textarea{width:100%;background:rgba(0,0,0,.4);border:1px solid var(--bd);border-radius:12px;color:var(--t);padding:10px;font:inherit}
 textarea{min-height:200px;font:12px monospace}
-button.b{background:rgba(53,230,255,.12);border:1px solid var(--c);color:var(--c);border-radius:10px;padding:9px 14px;font:inherit;cursor:pointer}
-button.b:focus-visible,nav button:focus-visible,input:focus-visible{outline:2px solid var(--a)}
-button.w{border-color:var(--a);color:var(--a);background:rgba(255,184,77,.1)}
+button.b{background:linear-gradient(135deg,rgba(139,92,255,.35),rgba(59,91,255,.3));border:1px solid var(--v);color:#fff;border-radius:12px;padding:9px 14px;font:inherit;cursor:pointer}
+button.b:focus-visible,nav button:focus-visible,input:focus-visible,#orb:focus-visible{outline:2px solid #fff}
+button.w{background:rgba(255,122,156,.1);border-color:var(--a);color:var(--a)}
 .row{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}.row>input{flex:1;min-width:140px}
 .item{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.07)}
 .item small{color:var(--m)}.item .x{display:flex;gap:6px;flex-shrink:0}.done span{text-decoration:line-through;opacity:.5}
-.hi{color:#ff6b6b}.md{color:var(--a)}.lo{color:var(--m)}
-.hud{position:relative;width:200px;height:200px;margin:10px auto 18px;display:grid;place-items:center}
-.hud i{position:absolute;border-radius:50%;border:1px dashed var(--c);inset:0;animation:sp 24s linear infinite}
-.hud i:nth-child(2){inset:22px;border-style:solid;border-color:rgba(53,230,255,.35) transparent;animation-duration:9s;animation-direction:reverse}
-.hud i:nth-child(3){inset:48px;border:2px solid var(--a);border-right-color:transparent;animation-duration:5s}
-.hud em{font-style:normal;color:var(--c);letter-spacing:.2em;font-size:13px;text-align:center}
-.live .hud i:nth-child(3){box-shadow:0 0 22px var(--c);border-color:var(--c) transparent var(--c) transparent}
-@keyframes sp{to{transform:rotate(360deg)}}
+.hi{color:#ff7a9c}.md{color:var(--c)}.lo{color:var(--m)}
+#clk{text-align:center}#clk b{display:block;font-size:46px;font-weight:300;letter-spacing:.02em}#clk small{color:var(--m)}
+.orbw{display:grid;place-items:center;margin:40px 0 6px}
+#orb{position:relative;width:150px;height:150px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;font:600 56px system-ui;color:#fff;background:radial-gradient(circle at 35% 30%,#e2d6ff,#8b5cff 45%,#2a1a8f 92%);box-shadow:0 0 40px rgba(139,92,255,.6);animation:br 4s ease-in-out infinite}
+#orb i{position:absolute;inset:-14px;border-radius:50%;border:1px solid rgba(196,181,253,.5);pointer-events:none}
+#orb i:nth-child(2){inset:-30px;border-style:dashed;border-color:rgba(139,92,255,.45);animation:sp 20s linear infinite}
+#orb i:nth-child(3){inset:-46px;border-color:rgba(59,91,255,.5) transparent;animation:sp 8s linear infinite reverse}
+.wake #orb i:first-child{animation:ex 1.2s ease-out}
+.live #orb{box-shadow:0 0 70px rgba(139,92,255,.95)}
+@keyframes sp{to{transform:rotate(360deg)}}@keyframes ex{from{transform:scale(.9);opacity:1}to{transform:scale(2);opacity:0}}
+@keyframes br{50%{transform:scale(1.04)}}
+.wave{display:flex;gap:5px;height:40px;align-items:center;justify-content:center;margin:40px 0 6px}
+.wave u{width:5px;height:8px;border-radius:3px;background:var(--c);opacity:.35}
+.live .wave u,.talk .wave u{opacity:1;animation:wv .9s ease-in-out infinite}
+.wave u:nth-child(2n){animation-delay:.15s}.wave u:nth-child(3n){animation-delay:.3s}@keyframes wv{50%{height:34px}}
+h1{text-align:center;font-size:42px;font-weight:600;background:linear-gradient(90deg,#fff,var(--c),var(--v));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{text-align:center;color:var(--m);margin-bottom:6px}#hs{display:block;text-align:center;font-style:normal;color:var(--c);letter-spacing:.2em;font-size:12px;margin-bottom:18px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}.stats b{display:block;font-size:26px;color:var(--c)}
-.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#555;margin-right:6px}.live .dot{background:#3dff8b;box-shadow:0 0 8px #3dff8b}
-#log{max-height:260px;overflow:auto;font-size:14px}#log p{margin:5px 0}#log .me{color:var(--a)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#555;margin-right:6px}.live .dot{background:#8b5cff;box-shadow:0 0 8px #8b5cff}
+#log{max-height:260px;overflow:auto;font-size:14px}#log p{margin:5px 0}#log .me{color:var(--c)}
+#fb{position:fixed;right:16px;bottom:96px;width:54px;height:54px;border-radius:50%;z-index:9;touch-action:none;background:radial-gradient(circle at 35% 30%,#e2d6ff,#8b5cff 50%,#2a1a8f);box-shadow:0 0 22px rgba(139,92,255,.8)}
+body.h #fb{display:none}
 @media(max-width:640px){nav{inset:auto 0 0 0;width:auto;flex-direction:row;padding:6px;border-right:0;border-top:1px solid var(--bd)}nav b{display:none}nav button{flex:1}main{margin:0;padding:14px 14px 84px}}
-@media(prefers-reduced-motion:reduce){.hud i{animation:none}}
-</style></head><body>
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body class="h">
 <nav id="nav"><b>MIMI</b><button data-s="home" class="on">Home</button><button data-s="memory">Memory</button><button data-s="tasks">Tasks</button><button data-s="voice">Voice</button><button data-s="settings">Settings</button></nav>
 <main>
 <section id="home" class="on">
- <div class="hud"><i></i><i></i><i></i><em id="hs">OFFLINE</em></div>
+ <div id="clk"><b id="tm"></b><small id="dt"></small></div>
+ <div class="orbw"><button id="orb" aria-label="Tap to talk to Mimi"><i></i><i></i><i></i>M</button></div>
+ <div class="wave"><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u></div>
+ <h1>Mimi</h1><p class="tag">Always here for you</p><em id="hs">STANDBY</em>
  <div class="card stats"><div><b id="nN">0</b>notes</div><div><b id="nT">0</b>open tasks</div><div><b id="nC">0</b>commands</div></div>
- <div class="card"><span class="dot"></span><span id="st">Say "Mimi" after you tap Start listening in Voice.</span><br><small id="drv" style="color:var(--m)">Drive: not connected. Saving on this device only.</small></div>
+ <div class="card"><span class="dot"></span><span id="st">Tap the orb, then say "Mimi".</span><br><small id="drv" style="color:var(--m)">Drive: not connected. Saving on this device only.</small></div>
 </section>
 <section id="memory">
  <h2>Notes</h2>
@@ -70,9 +84,9 @@ button.w{border-color:var(--a);color:var(--a);background:rgba(255,184,77,.1)}
 <section id="settings">
  <h2>Settings</h2>
  <div class="card"><label>Google OAuth Client ID</label><input id="cid" placeholder="xxxx.apps.googleusercontent.com"><div class="row" style="margin-top:10px"><button class="b" id="cs">Save ID</button><button class="b" id="gs">Sign in with Google</button></div></div>
- <div class="card"><label>Wake word</label><input id="ww"><label style="display:block;margin-top:10px">Voice speed</label><input id="vr" type="range" min=".7" max="1.4" step=".1"></div>
+ <div class="card"><label>Mimi's voice</label><select id="vs"></select><label style="display:block;margin-top:10px">Pitch</label><input id="vp" type="range" min=".8" max="1.6" step=".1"><div class="row" style="margin:10px 0 0"><button class="b" id="vt">Test voice</button></div></div><div class="card"><label>Wake word</label><input id="ww"><label style="display:block;margin-top:10px">Voice speed</label><input id="vr" type="range" min=".7" max="1.4" step=".1"></div>
 </section>
-</main>
+</main><div id="fb" aria-label="Mimi orb"></div>
 <script>
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let D;try{D=JSON.parse(localStorage.mimi)}catch{}
@@ -114,7 +128,7 @@ function save(){localStorage.mimi=JSON.stringify(D);localStorage.mimiDirty='1';r
 function say(t,me){
  const p=document.createElement('p');p.className=me?'me':'';p.textContent=(me?'You: ':'Mimi: ')+t;$('#log').append(p);$('#log').scrollTop=1e5;
  if(!me){D.conversations.push({t:Date.now(),text:t});if(D.conversations.length>200)D.conversations.shift();localStorage.mimi=JSON.stringify(D);
-  if(!muted&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(t);u.rate=+D.settings.rate||1;speechSynthesis.cancel();speechSynthesis.speak(u)}}
+  if(!muted&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(t),v=speechSynthesis.getVoices().find(x=>x.name==D.settings.voice);if(v){u.voice=v;u.lang=v.lang}u.rate=+D.settings.rate||1;u.pitch=+D.settings.pitch||1.1;u.onstart=()=>document.body.classList.add('talk');u.onend=()=>document.body.classList.remove('talk');speechSynthesis.cancel();speechSynthesis.speak(u)}}
 }
 
 /* ---------- Commands ---------- */
@@ -159,7 +173,7 @@ function heard(x){
  const l=x.toLowerCase(),w=(D.settings.wake||'mimi').toLowerCase();
  if(ptt||awaiting){awaiting=false;return run(x)}
  const i=l.search(new RegExp('\\b'+w+'\\b'));if(i<0)return;
- const rest=x.slice(i+w.length);if(rest.replace(/[\s,.]/g,''))run(rest);else{awaiting=true;say('Yes?')}
+ document.body.classList.add('wake');setTimeout(()=>document.body.classList.remove('wake'),1400);const rest=x.slice(i+w.length);if(rest.replace(/[\s,.]/g,''))run(rest);else{awaiting=true;say('Yes?')}
 }
 function startRec(){
  if(!SR)return say('Voice needs Chrome or another browser with speech recognition. You can still type commands.');
@@ -176,7 +190,7 @@ $('#mute').onclick=e=>{muted=!muted;if(muted)speechSynthesis.cancel();e.target.t
 $('#send').onclick=()=>{run($('#cmd').value);$('#cmd').value=''};$('#cmd').onkeydown=e=>e.key=='Enter'&&$('#send').click();
 
 /* ---------- UI ---------- */
-function show(s){document.querySelectorAll('section').forEach(x=>x.classList.toggle('on',x.id==s));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.s==s))}
+function show(s){document.body.classList.toggle('h',s=='home');document.querySelectorAll('section').forEach(x=>x.classList.toggle('on',x.id==s));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.s==s))}
 $('#nav').onclick=e=>e.target.dataset.s&&show(e.target.dataset.s);
 const when=t=>new Date(t).toLocaleString([],{dateStyle:'short',timeStyle:'short'});
 function render(){
@@ -203,5 +217,19 @@ $('#gs').onclick=signIn;
 $('#ww').value=D.settings.wake;$('#ww').onchange=e=>{D.settings.wake=e.target.value.trim().toLowerCase()||'mimi';save()};
 $('#vr').value=D.settings.rate||1;$('#vr').onchange=e=>{D.settings.rate=e.target.value;save()};
 addEventListener('online',()=>{if(tok&&localStorage.mimiDirty)push()});
+
+const vsel=$('#vs');
+function loadV(){const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));vsel.innerHTML=vs.map(v=>`<option value="${esc(v.name)}">${esc(v.name)}</option>`).join('');
+ if(!D.settings.voice){const f=vs.find(v=>/female|tpf|sfg|iog|zira|samantha|aria|jenny|susan/i.test(v.name));if(f)D.settings.voice=f.name}vsel.value=D.settings.voice||''}
+if(window.speechSynthesis){loadV();speechSynthesis.onvoiceschanged=loadV}
+vsel.onchange=()=>{D.settings.voice=vsel.value;save();say("Hi, I'm Mimi. Always here for you.")};
+$('#vp').value=D.settings.pitch||1.1;$('#vp').onchange=e=>{D.settings.pitch=e.target.value;save()};
+$('#vt').onclick=()=>say("Hi, I'm Mimi. Always here for you.");
+function tick(){const d=new Date();$('#tm').textContent=d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});$('#dt').textContent=d.toLocaleDateString([],{weekday:'long',month:'short',day:'numeric'})}tick();setInterval(tick,30000);
+$('#orb').onclick=()=>$('#listen').click();
+const fb=$('#fb');let dr=0,ox,oy,mv=0;
+fb.onpointerdown=e=>{dr=1;mv=0;ox=e.clientX-fb.offsetLeft;oy=e.clientY-fb.offsetTop;fb.setPointerCapture(e.pointerId)};
+fb.onpointermove=e=>{if(!dr)return;mv=1;fb.style.left=(e.clientX-ox)+'px';fb.style.top=(e.clientY-oy)+'px';fb.style.right='auto';fb.style.bottom='auto'};
+fb.onpointerup=()=>{dr=0;if(!mv)$('#listen').click()};
 render();if(localStorage.mimiCid)drv('sign in to sync');
 </script></body></html>
