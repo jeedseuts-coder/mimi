@@ -2,6 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mimi</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#06030d"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
 :root{--bg:#06030d;--c:#c4b5fd;--v:#8b5cff;--b:#3b5bff;--a:#ff7a9c;--t:#f1ecff;--m:#9a8fb8;--gl:rgba(139,92,255,.08);--bd:rgba(167,139,250,.25)}
@@ -122,7 +123,7 @@ body.h{background:linear-gradient(180deg,transparent 55%,rgba(24,70,190,.5)),rad
 <section id="settings">
  <h2>Settings</h2>
  <div class="card"><label>Google OAuth Client ID</label><input id="cid" placeholder="xxxx.apps.googleusercontent.com"><div class="row" style="margin-top:10px"><button class="b" id="cs">Save ID</button><button class="b" id="gs">Sign in with Google</button></div></div>
- <div class="card"><label>Mimi's voice</label><select id="vs"></select><label style="display:block;margin-top:10px">Pitch</label><input id="vp" type="range" min=".8" max="1.6" step=".1"><div class="row" style="margin:10px 0 0"><button class="b" id="vt">Test voice</button></div></div><div class="card"><label>Wake word</label><input id="ww"><label style="display:block;margin-top:10px">Voice speed</label><input id="vr" type="range" min=".7" max="1.4" step=".1"></div>
+ <div class="card"><label>Mimi's voice</label><select id="vs"></select><label style="display:block;margin-top:10px">Pitch</label><input id="vp" type="range" min=".8" max="1.6" step=".1"><div class="row" style="margin:10px 0 0"><button class="b" id="vt">Test voice</button></div></div><div class="card" id="instc" style="display:none"><label>Install</label><div class="row" style="margin:8px 0 0"><button class="b" id="inst">Install Mimi on this phone</button></div></div><div class="card"><label>Wake word</label><input id="ww"><label style="display:block;margin-top:10px">Voice speed</label><input id="vr" type="range" min=".7" max="1.4" step=".1"></div>
 </section>
 </main><div id="fb" aria-label="Mimi orb"></div>
 <script>
@@ -296,5 +297,9 @@ function frame(ms){requestAnimationFrame(frame);
 requestAnimationFrame(frame);cv.onclick=()=>$('#listen').click();
 $('#ci').onkeydown=e=>{if(e.key=='Enter'&&e.target.value.trim()){run(e.target.value);e.target.value=''}};
 $('#mic').onclick=()=>$('#listen').click();
+let dip;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;$('#instc').style.display='block'});
+$('#inst').onclick=()=>{if(dip){dip.prompt();dip=null;$('#instc').style.display='none'}};
+addEventListener('offline',()=>say('You are offline. I can still do typed commands, notes, tasks and open apps. Voice needs internet.'));
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 render();if(localStorage.mimiCid)drv('sign in to sync');
 </script></body></html>
